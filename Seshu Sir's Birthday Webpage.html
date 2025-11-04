@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday CEO</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(120deg, #001f3f, #003366, #000814);
+    background-size: 400% 400%;
+    animation: gradientShift 10s ease infinite;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    backdrop-filter: blur(10px);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+  }
+
+  .logo {
+    width: 150px;
+    height: 100px;
+    margin-bottom: 20px;
+    animation: spin 8s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+  }
+
+  .portrait {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid gold;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    animation: floatPhoto 4s ease-in-out infinite;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @keyframes floatPhoto {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1 {
+    color: #ffd700;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    animation: slideIn 2s ease forwards;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  p {
+    color: #d1e3ff;
+    font-size: 1.2rem;
+    animation: fadeIn 3s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Confetti Animation */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    top: -10px;
+    animation: fall 5s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img src="C:\Users\saket\OneDrive\Pictures\Screenshots 1\Screenshot 2025-11-03 204641.png" alt="Company Logo" class="logo" />
+    <div class="portrait">
+      <img src="C:\Users\saket\OneDrive\Desktop\1659662874847.jpeg" alt="CEO Photo" />
+    </div>
+    <h1>🎉 Happy Birthday, Seshu Sir! 🎂</h1>
+    <p>Wishing you a year filled with success, happiness, and prosperity.<br>From the entire <b>MCXXII Infratech</b> family 💼</p>
+  </div>
+
+  <!-- Confetti elements -->
+  <script>
+    for (let i = 0; i < 50; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.animationDelay = Math.random() * 5 + 's';
+      confetti.style.backgroundColor = ['gold', '#ffd700', '#fff4b0'][Math.floor(Math.random() * 3)];
+      document.body.appendChild(confetti);
+    }
+  </script>
+</body>
+</html>
